@@ -1,0 +1,289 @@
+{
+  "name": "Mail Organizer",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -32,
+        64
+      ],
+      "id": "2d1fffe9-565f-4353-9dff-a94ace4d4b24",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Hzs1NXzeuB3hh77O",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.text }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Junk",
+              "description": "Emails that are unimportant, spam, scam, or junk."
+            },
+            {
+              "category": "School",
+              "description": "Emails that are school related, containing any updates or activity that are currently and will happen."
+            },
+            {
+              "category": "Others",
+              "description": "Emails that are unrelated to other categories."
+            },
+            {
+              "category": "Services",
+              "description": "Emails containing services that are subscribed and notify any updates on the status of the service."
+            },
+            {
+              "category": "Social Media",
+              "description": "Emails that notifies updates on any social media platform."
+            }
+          ]
+        },
+        "options": {
+          "systemPromptTemplate": "Please classify the text provided by the user into one of the following categories: {categories}, and use the provided formatting instructions below. Don't explain, and only output the json."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        192,
+        64
+      ],
+      "id": "094248c4-11de-4e91-b491-cb72291bca24",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        208,
+        368
+      ],
+      "id": "3dc33835-4836-4979-af69-5d84c0726b2d",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "f0MU1Y5kmoBde2WP",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_1"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        544,
+        -320
+      ],
+      "id": "e708f85f-621e-48d8-80d1-9bc7d3758445",
+      "name": "Junk Label",
+      "webhookId": "3649bdb8-c2f0-4bc1-b05a-b2b3f22db956",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Hzs1NXzeuB3hh77O",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_6564769064812126893"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        544,
+        256
+      ],
+      "id": "df786b2b-de74-438b-b181-bd83fbcc87d8",
+      "name": "Services Label",
+      "webhookId": "3649bdb8-c2f0-4bc1-b05a-b2b3f22db956",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Hzs1NXzeuB3hh77O",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_1519739473829498819"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        544,
+        -128
+      ],
+      "id": "6ccfe249-1ebc-4d9b-b7b3-3a064a30e4df",
+      "name": "School Label",
+      "webhookId": "3649bdb8-c2f0-4bc1-b05a-b2b3f22db956",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Hzs1NXzeuB3hh77O",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_6066186464869148447"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        544,
+        64
+      ],
+      "id": "f3e02af8-69f3-4534-90b8-ca47be7baddd",
+      "name": "Others Label",
+      "webhookId": "3649bdb8-c2f0-4bc1-b05a-b2b3f22db956",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Hzs1NXzeuB3hh77O",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_8008886799662816061"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        544,
+        448
+      ],
+      "id": "a483933f-4423-40cf-99b8-74ef47d5ebec",
+      "name": "Social Media Label",
+      "webhookId": "3649bdb8-c2f0-4bc1-b05a-b2b3f22db956",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Hzs1NXzeuB3hh77O",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "Junk Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "School Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Others Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Services Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Social Media Label",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "74d4a896-6a30-4f29-b3c0-b8dd374f1c86",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1e4efa4ca4fe570039c272f7d99fce97c141f3c8cca5eef1ed9be9a290535953"
+  },
+  "id": "gBgPhO7naZ5LpJBBYnpez",
+  "tags": []
+}
